@@ -5,7 +5,7 @@ A macOS-style dock and menu bar that replaces the Windows 10/11 taskbar. Rust wo
 ## Where things are
 | Path | What |
 |---|---|
-| `crates/dock-core` | Pure logic, no Windows deps: magnify, spring, genie, roster, visibility |
+| `crates/dock-core` | Pure logic, no Windows deps: magnify, spring, genie, roster, visibility, hit |
 | `crates/shell` | Win32/WinRT integration (from M2) |
 | `crates/config` | Settings file and live reload (from M3) |
 | `crates/net` | All network access; every URL in one `endpoints.rs` (from M8) |

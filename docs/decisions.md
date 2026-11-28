@@ -7,4 +7,6 @@
 - 2026-11-28 · AI-usage providers get recorded-response fixtures and a distinct "endpoint changed" state. Reason: their endpoints are internal and change without notice.
 - 2026-11-28 · CI on `windows-latest` is the compiler of record. Reason: the maintainer's Mac has no Rust toolchain by choice.
 - 2026-11-28 · Core crate named `dock-core`, not `core`. Reason: `core` clashes with Rust's built-in crate.
+- 2026-11-28 · Dock window never activates and clicks through outside its active area (window region plus hit test); show/hide slides run on the compositor as precomputed spring curves. Reason: proven in ankitdey01/notchbud; the dock must not steal focus, block clicks above it, or use CPU while a slide plays.
+- 2026-11-28 · No low-level keyboard hook. Reason: notchbud needs one to type into a window that never activates; the dock has no text input. Revisit only if a search field is added.
 - 2026-11-28 · Repository private at first; license (Apache-2.0 proposed) chosen before going public. Reason: fluxo-github license guide.

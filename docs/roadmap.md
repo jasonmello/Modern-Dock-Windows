@@ -5,7 +5,7 @@ One delivery per row, one PR each. Target: feature parity with Muelle, with the 
 | # | Delivery | Done when |
 |---|---|---|
 | M0 | Foundation: docs, CI, repo files | CI green |
-| M1 | `crates/dock-core`: magnify, spring, genie, roster, visibility | Unit tests green in CI |
+| M1 | `crates/dock-core`: magnify, spring, genie, roster, visibility, hit-testing | Unit tests green in CI |
 | M2 | Taskbar takeover, AppBar space, guard process, `--restore` | On a PC: taskbar hides, returns on Ctrl+C, on killing the dock, and with `--restore` |
 | M3 | Dock window: composition, GPU with WARP fallback, glass, icons, pins, launch, magnification | Dock shows, pins and launches apps, magnifies |
 | M4 | Window tracking, previews, click to minimize, genie, auto and smart hide | Genie plays; previews switch windows |

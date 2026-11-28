@@ -35,6 +35,14 @@ impl Rect {
         self.x + self.width / 2.0
     }
 
+    /// True when the point lies inside. Left and top edges are inside, right
+    /// and bottom edges are outside, so two touching rectangles never both
+    /// contain the same point.
+    #[must_use]
+    pub fn contains(&self, x: f32, y: f32) -> bool {
+        (self.x..self.right()).contains(&x) && (self.y..self.bottom()).contains(&y)
+    }
+
     /// True when the two rectangles share an area larger than zero.
     /// Rectangles that only touch along an edge do not overlap.
     #[must_use]
@@ -63,6 +71,16 @@ mod tests {
         let a = Rect::new(0.0, 0.0, 100.0, 100.0);
         let b = Rect::new(100.0, 0.0, 100.0, 100.0);
         assert!(!a.overlaps(&b));
+    }
+
+    #[test]
+    fn contains_includes_left_top_and_excludes_right_bottom() {
+        let r = Rect::new(10.0, 20.0, 30.0, 40.0);
+        assert!(r.contains(10.0, 20.0));
+        assert!(r.contains(39.9, 59.9));
+        assert!(!r.contains(40.0, 30.0));
+        assert!(!r.contains(20.0, 60.0));
+        assert!(!r.contains(9.9, 30.0));
     }
 
     #[test]

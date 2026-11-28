@@ -3,6 +3,7 @@
 
 pub mod genie;
 pub mod geometry;
+pub mod hit;
 pub mod magnify;
 pub mod roster;
 pub mod spring;
