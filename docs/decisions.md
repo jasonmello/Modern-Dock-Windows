@@ -9,4 +9,6 @@
 - 2026-11-28 · Core crate named `dock-core`, not `core`. Reason: `core` clashes with Rust's built-in crate.
 - 2026-11-28 · Dock window never activates and clicks through outside its active area (window region plus hit test); show/hide slides run on the compositor as precomputed spring curves. Reason: proven in ankitdey01/notchbud; the dock must not steal focus, block clicks above it, or use CPU while a slide plays.
 - 2026-11-28 · No low-level keyboard hook. Reason: notchbud needs one to type into a window that never activates; the dock has no text input. Revisit only if a search field is added.
+- 2026-11-28 · `unsafe` forbidden in `dock-core`, allowed in `crates/shell` and `apps/dock` with a SAFETY comment per block (clippy `undocumented_unsafe_blocks`). Reason: Win32 needs it; keeping it out of the logic crate keeps that crate testable anywhere.
+- 2026-11-28 · CI writes `Cargo.lock` and uploads it when stale. Reason: no local toolchain to run `cargo` on the maintainer's Mac.
 - 2026-11-28 · Repository private at first; license (Apache-2.0 proposed) chosen before going public. Reason: fluxo-github license guide.

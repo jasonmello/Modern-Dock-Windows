@@ -22,12 +22,27 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
+      # The maintainer's Mac has no Rust, so CI writes Cargo.lock: when it is
+      # stale this step fails and the run uploads the correct one as an
+      # artifact to commit.
+      - name: Check Cargo.lock is current
+        id: lock
+        run: cargo fetch --locked
+      - name: Write the expected Cargo.lock
+        if: failure() && steps.lock.outcome == 'failure'
+        run: cargo fetch
+      - uses: actions/upload-artifact@v4
+        if: failure() && steps.lock.outcome == 'failure'
+        with:
+          name: Cargo.lock
+          path: Cargo.lock
+      # Run every check even if an earlier one failed, so one CI round
+      # reports all problems.
       - run: cargo fmt --all -- --check
-      # No local toolchain: run every check even if an earlier one failed,
-      # so one CI round reports all problems.
-      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
         if: success() || failure()
-      - run: cargo test --workspace --locked
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+        if: success() || failure()
+      - run: cargo test --workspace
         if: success() || failure()
 
   docs:

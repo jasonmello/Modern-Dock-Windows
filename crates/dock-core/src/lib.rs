@@ -1,6 +1,8 @@
 //! Platform-independent logic for the dock: no Windows calls, no I/O.
 //! Everything here is unit-tested on any operating system.
 
+#![forbid(unsafe_code)]
+
 pub mod genie;
 pub mod geometry;
 pub mod hit;
