@@ -311,10 +311,12 @@ mod tests {
         let segment = CubicSegment::hermite(0.0, 0.5, (2.0, -1.0), (5.0, 3.0));
         assert!((segment.value(0.0) - 2.0).abs() < 1e-6);
         assert!((segment.value(0.5) - 5.0).abs() < 1e-5);
-        let h = 1e-3;
-        let start_slope = (segment.value(h) - segment.value(0.0)) / h;
-        let end_slope = (segment.value(0.5) - segment.value(0.5 - h)) / h;
-        assert!((start_slope + 1.0).abs() < 0.02, "{start_slope}");
-        assert!((end_slope - 3.0).abs() < 0.02, "{end_slope}");
+        // Exact derivative of the cubic, not a finite difference: the
+        // quadratic term makes a difference quotient miss by about q·h.
+        let slope = |s: f32| {
+            segment.linear + 2.0 * segment.quadratic * s + 3.0 * segment.cubic * s * s
+        };
+        assert!((slope(0.0) + 1.0).abs() < 1e-5, "{}", slope(0.0));
+        assert!((slope(0.5) - 3.0).abs() < 1e-4, "{}", slope(0.5));
     }
 }
