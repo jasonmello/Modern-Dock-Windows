@@ -65,14 +65,9 @@ impl Magnified {
     /// Index of the icon under `x`, counting half of each neighbouring gap.
     #[must_use]
     pub fn icon_at(&self, slots: &[Slot], x: f32, gap: f32) -> Option<usize> {
-        self.rects
-            .iter()
-            .zip(slots)
-            .position(|(rect, slot)| {
-                slot.kind == SlotKind::Icon
-                    && x >= rect.x - gap / 2.0
-                    && x < rect.right() + gap / 2.0
-            })
+        self.rects.iter().zip(slots).position(|(rect, slot)| {
+            slot.kind == SlotKind::Icon && x >= rect.x - gap / 2.0 && x < rect.right() + gap / 2.0
+        })
     }
 }
 

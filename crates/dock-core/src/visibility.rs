@@ -88,7 +88,12 @@ mod tests {
     #[test]
     fn automatic_hides_unless_held() {
         let none = Foreground::default();
-        assert!(should_hide(HideMode::Automatic, Holds::default(), none, &DOCK));
+        assert!(should_hide(
+            HideMode::Automatic,
+            Holds::default(),
+            none,
+            &DOCK
+        ));
         let held = Holds {
             menu_open: true,
             ..Holds::default()
@@ -101,7 +106,12 @@ mod tests {
         let mode = HideMode::Intelligent;
         assert!(should_hide(mode, Holds::default(), window(1050.0), &DOCK));
         assert!(!should_hide(mode, Holds::default(), window(900.0), &DOCK));
-        assert!(!should_hide(mode, Holds::default(), Foreground::default(), &DOCK));
+        assert!(!should_hide(
+            mode,
+            Holds::default(),
+            Foreground::default(),
+            &DOCK
+        ));
     }
 
     #[test]
@@ -120,6 +130,11 @@ mod tests {
             frame: None,
             fullscreen: true,
         };
-        assert!(should_hide(HideMode::AlwaysVisible, Holds::default(), full, &DOCK));
+        assert!(should_hide(
+            HideMode::AlwaysVisible,
+            Holds::default(),
+            full,
+            &DOCK
+        ));
     }
 }

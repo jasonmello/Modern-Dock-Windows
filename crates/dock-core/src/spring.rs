@@ -96,7 +96,12 @@ mod tests {
     fn same_result_at_60_and_144_hz() {
         let a = run(toward_one(), 0.1, 1.0 / 60.0);
         let b = run(toward_one(), 0.1, 1.0 / 144.0);
-        assert!((a.value - b.value).abs() < 0.02, "{} vs {}", a.value, b.value);
+        assert!(
+            (a.value - b.value).abs() < 0.02,
+            "{} vs {}",
+            a.value,
+            b.value
+        );
     }
 
     #[test]

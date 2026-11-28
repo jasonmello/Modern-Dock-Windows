@@ -23,8 +23,12 @@ jobs:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all -- --check
+      # No local toolchain: run every check even if an earlier one failed,
+      # so one CI round reports all problems.
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+        if: success() || failure()
       - run: cargo test --workspace --locked
+        if: success() || failure()
 
   docs:
     runs-on: ubuntu-latest
@@ -36,6 +40,10 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      # gitleaks lists the pull request's commits through the API.
+      pull-requests: read
     steps:
       - uses: actions/checkout@v7
         with:
