@@ -9,7 +9,6 @@ rust-version = "1.88"
 publish = false
 
 [workspace.dependencies]
-dock-core = { path = "crates/dock-core" }
 dock-shell = { path = "crates/shell" }
 windows = "0.62"
 

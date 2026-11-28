@@ -151,7 +151,10 @@ mod tests {
     #[test]
     fn bottom_strip_hugs_the_bottom_edge() {
         let rect = strip(Edge::Bottom, SCREEN, 64);
-        assert_eq!((rect.left, rect.top, rect.right, rect.bottom), (0, 1016, 1920, 1080));
+        assert_eq!(
+            (rect.left, rect.top, rect.right, rect.bottom),
+            (0, 1016, 1920, 1080)
+        );
     }
 
     #[test]

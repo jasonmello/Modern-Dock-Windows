@@ -175,9 +175,7 @@ fn set_ghost(bar: HWND, ghost: bool) -> bool {
         is_ghost(bar)
     } else {
         // SAFETY: read-only checks; a destroyed window does not pass.
-        unsafe {
-            IsWindow(Some(bar)).as_bool() && GetWindowLongPtrW(bar, GWL_EXSTYLE) & GHOST == 0
-        }
+        unsafe { IsWindow(Some(bar)).as_bool() && GetWindowLongPtrW(bar, GWL_EXSTYLE) & GHOST == 0 }
     }
 }
 

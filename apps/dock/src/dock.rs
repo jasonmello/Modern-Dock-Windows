@@ -231,9 +231,8 @@ unsafe extern "system" fn on_console(event: u32) -> BOOL {
     let window = WINDOW.load(Ordering::Relaxed);
     if (event == CTRL_C_EVENT || event == CTRL_BREAK_EVENT) && window != 0 {
         // SAFETY: posts a plain message; harmless if the window is gone.
-        let _ = unsafe {
-            PostMessageW(Some(HWND(window as *mut _)), WM_CLOSE, WPARAM(0), LPARAM(0))
-        };
+        let _ =
+            unsafe { PostMessageW(Some(HWND(window as *mut _)), WM_CLOSE, WPARAM(0), LPARAM(0)) };
         return true.into();
     }
     false.into()
