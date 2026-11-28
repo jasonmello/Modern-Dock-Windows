@@ -3,6 +3,7 @@ name = "dock-shell"
 description = "Windows shell integration for Modern-Dock-Windows"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 

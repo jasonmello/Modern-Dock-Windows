@@ -3,6 +3,7 @@ name = "modern-dock"
 description = "A macOS-style dock that replaces the Windows taskbar"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 rust-version.workspace = true
 publish.workspace = true
 
