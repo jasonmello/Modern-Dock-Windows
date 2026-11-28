@@ -1,6 +1,9 @@
 Modern-Dock-Windows
 Copyright 2026 Jason Mello
 
+Licensed under the GNU General Public License, version 3 or (at your option)
+any later version. See LICENSE.
+
 Window behavior (never taking focus, click-through outside the drawn area,
 hover-leave filtering, compositor-driven spring curves) was studied in
 notchbud (https://github.com/ankitdey01/notchbud, Apache License 2.0) and
