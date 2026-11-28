@@ -313,9 +313,8 @@ mod tests {
         assert!((segment.value(0.5) - 5.0).abs() < 1e-5);
         // Exact derivative of the cubic, not a finite difference: the
         // quadratic term makes a difference quotient miss by about q·h.
-        let slope = |s: f32| {
-            segment.linear + 2.0 * segment.quadratic * s + 3.0 * segment.cubic * s * s
-        };
+        let slope =
+            |s: f32| segment.linear + 2.0 * segment.quadratic * s + 3.0 * segment.cubic * s * s;
         assert!((slope(0.0) + 1.0).abs() < 1e-5, "{}", slope(0.0));
         assert!((slope(0.5) - 3.0).abs() < 1e-4, "{}", slope(0.5));
     }
