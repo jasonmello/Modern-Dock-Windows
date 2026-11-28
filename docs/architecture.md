@@ -22,6 +22,7 @@
 - Click-through (M3+): `SetWindowRgn` with the `pixel_cover` of the active area, so other processes get clicks outside it; `WM_NCHITTEST` answers `HTTRANSPARENT` outside it for windows in our own thread. Region swaps to the wake strip only after the hide slide settles.
 - Hover (M3+): `TrackMouseEvent(TME_LEAVE)` re-armed on each enter; a leave counts only through `leave_ends_hover`.
 - Show and hide slides (M4+): hand the compositor one `Spring::curve` instead of stepping each frame. Magnification still steps per frame, because its target follows the cursor.
+- Notch assistant (M12+): its own never-activating window at the top centre, using the same click-through and hover rules as the dock. While it is open, a `WH_KEYBOARD_LL` hook turns keys into text for the notch and swallows them; Win and Alt chords pass through. The hook is removed when the notch closes.
 - A separate guard process restores the taskbar if the dock exits, crashes or stops answering.
 
 ## Capabilities (undocumented Windows APIs)

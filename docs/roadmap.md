@@ -1,6 +1,6 @@
 # Roadmap
 
-One delivery per row, one PR each. Target: every feature of Muelle (checked against its v0.1.27 README), with the fixes in `docs/decisions.md`, and an Apple-style glass dock with its animations (see `DESIGN.md`).
+One delivery per row, one PR each. Target: every feature of Muelle (checked against its v0.1.27 README), with the fixes in `docs/decisions.md`, an Apple-style glass dock with its animations (see `DESIGN.md`), and a notch assistant (M12), which Muelle does not have.
 
 | # | Delivery | Done when |
 |---|---|---|
@@ -16,6 +16,7 @@ One delivery per row, one PR each. Target: every feature of Muelle (checked agai
 | M9 | Mascot, weather, accessory battery, system monitor | Each toggle works |
 | M10 | Files: drop files onto apps, a Downloads stack and the Recycle Bin at the end of the dock; shortcuts folder that opens as a menu | Dropped files open or move; folder menu shows subfolders |
 | M11 | Appearance and languages: follow Windows, Light, Dark, Frosted glass, Clear, Aurora; offline wallpaper gallery; Settings in eight languages | A theme change applies live; Settings follows the Windows language |
-| M12 | Installer, signing, auto-update, winget | Install and update work on a clean Windows |
+| M12 | Notch assistant: an island at the top centre of the screen opens on hover; type a question while the app in front keeps focus; the answer streams in; optional screenshot; the user's own Groq key or an OpenAI-compatible endpoint, sealed with DPAPI | On a PC: hover opens it, typing goes only to the notch, the answer streams, moving away closes it and stops the reply |
+| M13 | Installer, signing, auto-update, winget | Install and update work on a clean Windows |
 
 M0 and M1 ship together: M1 is the only part CI can fully verify without a Windows PC.

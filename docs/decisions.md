@@ -8,7 +8,8 @@
 - 2026-11-28 · CI on `windows-latest` is the compiler of record. Reason: the maintainer's Mac has no Rust toolchain by choice.
 - 2026-11-28 · Core crate named `dock-core`, not `core`. Reason: `core` clashes with Rust's built-in crate.
 - 2026-11-28 · Dock window never activates and clicks through outside its active area (window region plus hit test); show/hide slides run on the compositor as precomputed spring curves. Reason: proven in ankitdey01/notchbud; the dock must not steal focus, block clicks above it, or use CPU while a slide plays.
-- 2026-11-28 · No low-level keyboard hook. Reason: notchbud needs one to type into a window that never activates; the dock has no text input. Revisit only if a search field is added.
+- 2026-11-28 · No low-level keyboard hook. Reason: notchbud needs one to type into a window that never activates; the dock has no text input. Revisit only if a search field is added. (Superseded by the notch assistant decision below.)
 - 2026-11-28 · Repository private at first; license chosen before going public. Reason: fluxo-github license guide.
 - 2026-11-28 · Scope: every Muelle feature (v0.1.27 README), plus an Apple-style glass dock with its animations; roadmap gained M10 (files) and M11 (appearance, languages), installer moved to M12. Reason: maintainer's choice.
 - 2026-11-28 · License: GPL-3.0-or-later, and the repository goes public. Reason: maintainer's choice; forks of the dock must stay open source. Version 3 rather than 2 because it can include Apache-2.0 code.
+- 2026-11-28 · Add a notch assistant (M12) modelled on ankitdey01/notchbud; installer moves to M13. A low-level keyboard hook is installed only while the notch is open, passes Win and Alt chords to the system, and swallows only keys it delivers to the notch. Reason: maintainer's choice; typing into a window that never activates needs the hook, and limiting it to the open notch keeps it from touching normal typing.
