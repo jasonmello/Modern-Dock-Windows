@@ -1,0 +1,10 @@
+# Decisions
+
+- 2026-11-28 · Start from the shape of crafter-station/Muelle (Rust, Win32 + Windows.UI.Composition, Tauri settings) with our own code. Reason: its architecture is proven; its weak spots are specific and fixable.
+- 2026-11-28 · Undocumented Windows APIs only behind probed capabilities. Reason: a Windows update can break them; the dock must degrade, not misbehave.
+- 2026-11-28 · All network access in one crate with one endpoint list, mirrored in `docs/privacy.md`. Reason: Muelle's docs claimed the dock never used the network while it did.
+- 2026-11-28 · Hardware rendering with WARP fallback. Reason: Muelle forces WARP (software) always.
+- 2026-11-28 · AI-usage providers get recorded-response fixtures and a distinct "endpoint changed" state. Reason: their endpoints are internal and change without notice.
+- 2026-11-28 · CI on `windows-latest` is the compiler of record. Reason: the maintainer's Mac has no Rust toolchain by choice.
+- 2026-11-28 · Core crate named `dock-core`, not `core`. Reason: `core` clashes with Rust's built-in crate.
+- 2026-11-28 · Repository private at first; license (Apache-2.0 proposed) chosen before going public. Reason: fluxo-github license guide.

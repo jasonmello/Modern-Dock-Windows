@@ -1,0 +1,10 @@
+[package]
+name = "dock-core"
+description = "Platform-independent logic for Modern-Dock-Windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
