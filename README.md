@@ -23,6 +23,7 @@ There is no release to download.
 - **Files**: drop files onto apps, a Downloads stack and the Recycle Bin at the end of the dock, a shortcuts folder menu.
 - **Auto-hide**: always visible, hide until the pointer reaches the edge, or hide only when a window reaches under the dock. A fullscreen app always wins.
 - **Menu bar**: app in front, clock, network, volume, battery, input language, microphone/camera in use, media, multiple displays.
+- **Notch assistant**: hover the top centre of the screen, type a question without leaving the app you are in, and the answer streams right there. Uses your own Groq key or any OpenAI-compatible endpoint, including local ones; no server of ours in between.
 - **Extras**: jump lists, unread badges, tray flyout, an AI-usage island, weather, accessory battery, system monitor.
 - **Settings app** that applies changes to the running dock, with themes (Light, Dark, Frosted glass, Clear, Aurora), a wallpaper gallery and eight languages.
 
@@ -110,6 +111,7 @@ Licensed under the [GNU General Public License v3.0 or later](LICENSE). You may 
 - Arquivos: soltar arquivos nos apps, pilha de Downloads e Lixeira no fim do dock, pasta de atalhos como menu.
 - Esconder automático: sempre visível, escondido até o mouse chegar à borda, ou escondido só quando uma janela encosta no dock. App em tela cheia sempre vence.
 - Barra de menu com o app da frente, relógio, rede, volume, bateria, idioma do teclado, microfone e câmera em uso, mídia e vários monitores.
+- Notch com assistente: passe o mouse no centro do topo da tela, digite uma pergunta sem sair do app em que está, e a resposta aparece ali mesmo. Usa a sua própria chave da Groq ou qualquer serviço compatível com a API da OpenAI, inclusive local, sem servidor nosso no meio.
 - Listas de atalhos, contadores de não lidos, área de notificação, uma ilha com o uso de IA, clima, bateria de acessórios e monitor do sistema.
 - App de configurações que aplica as mudanças no dock aberto, com temas (Claro, Escuro, Vidro fosco, Transparente, Aurora), galeria de papéis de parede e oito idiomas.
 
@@ -134,6 +136,7 @@ Licensed under the [GNU General Public License v3.0 or later](LICENSE). You may 
 - Archivos: soltar archivos en las apps, pila de Descargas y Papelera al final del dock, carpeta de accesos directos como menú.
 - Ocultado automático: siempre visible, oculto hasta que el puntero llega al borde, u oculto solo cuando una ventana toca el dock. Una app en pantalla completa siempre gana.
 - Barra de menú con la app al frente, reloj, red, volumen, batería, idioma del teclado, micrófono y cámara en uso, multimedia y varios monitores.
+- Notch con asistente: pasa el puntero por el centro superior de la pantalla, escribe una pregunta sin salir de la app en la que estás y la respuesta aparece ahí mismo. Usa tu propia clave de Groq o cualquier servicio compatible con la API de OpenAI, incluso local, sin un servidor nuestro en el medio.
 - Listas de accesos directos, contadores de no leídos, área de notificaciones, una isla con el uso de IA, clima, batería de accesorios y monitor del sistema.
 - App de configuración que aplica los cambios al dock abierto, con temas (Claro, Oscuro, Vidrio esmerilado, Transparente, Aurora), galería de fondos de pantalla y ocho idiomas.
 
