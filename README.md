@@ -3,6 +3,7 @@
 A macOS-style dock and menu bar that replaces the Windows 10/11 taskbar. Written in Rust on Win32 and Windows.UI.Composition.
 
 [![CI](https://github.com/jasonmello/Modern-Dock-Windows/actions/workflows/ci.yml/badge.svg)](https://github.com/jasonmello/Modern-Dock-Windows/actions/workflows/ci.yml)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](LICENSE)
 
 **English** · [Português](#português) · [Español](#español)
 
@@ -93,7 +94,7 @@ CI on `windows-latest` runs formatting, Clippy, tests, the docs reference check 
 
 Inspired by [Muelle](https://github.com/crafter-station/Muelle) (MIT). Window behaviour ideas studied in [notchbud](https://github.com/ankitdey01/notchbud) (Apache-2.0). The code here is our own; details in [NOTICE](NOTICE).
 
-No license has been chosen yet, so all rights are reserved for now.
+Licensed under the [GNU General Public License v3.0 or later](LICENSE). You may use, study, change and share it; if you distribute a changed version, it must stay under the same license with its source available. Contributions are accepted under the same license.
 
 ---
 
@@ -116,6 +117,8 @@ No license has been chosen yet, so all rights are reserved for now.
 
 **Para compilar:** instale o Rust na versão de `rust-toolchain.toml` e rode `cargo test --workspace --locked`. O plano completo está em [docs/roadmap.md](docs/roadmap.md).
 
+**Licença:** [GPL-3.0 ou posterior](LICENSE). Você pode usar, estudar, alterar e compartilhar; se distribuir uma versão alterada, ela precisa continuar sob a mesma licença e com o código-fonte disponível. Créditos de terceiros no [NOTICE](NOTICE).
+
 ---
 
 ## Español
@@ -136,3 +139,5 @@ No license has been chosen yet, so all rights are reserved for now.
 **Reglas del proyecto:** la barra de tareas siempre vuelve: al salir, si el dock se cuelga o se cierra con error, o con `--restore`. Sin telemetría: toda llamada de red estará en un solo lugar, listada en [docs/privacy.md](docs/privacy.md), y hoy el código no hace ninguna. Las APIs no documentadas de Windows se prueban al iniciar y se apagan solas si fallan, mostrando el motivo en la configuración.
 
 **Para compilar:** instala Rust en la versión de `rust-toolchain.toml` y ejecuta `cargo test --workspace --locked`. El plan completo está en [docs/roadmap.md](docs/roadmap.md).
+
+**Licencia:** [GPL-3.0 o posterior](LICENSE). Puedes usarlo, estudiarlo, modificarlo y compartirlo; si distribuyes una versión modificada, debe seguir bajo la misma licencia y con el código fuente disponible. Créditos de terceros en el [NOTICE](NOTICE).
