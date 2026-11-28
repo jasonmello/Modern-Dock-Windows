@@ -10,4 +10,5 @@
 - 2026-11-28 · Dock window never activates and clicks through outside its active area (window region plus hit test); show/hide slides run on the compositor as precomputed spring curves. Reason: proven in ankitdey01/notchbud; the dock must not steal focus, block clicks above it, or use CPU while a slide plays.
 - 2026-11-28 · No low-level keyboard hook. Reason: notchbud needs one to type into a window that never activates; the dock has no text input. Revisit only if a search field is added.
 - 2026-11-28 · Repository private at first; license chosen before going public. Reason: fluxo-github license guide.
+- 2026-11-28 · Scope: every Muelle feature (v0.1.27 README), plus an Apple-style glass dock with its animations; roadmap gained M10 (files) and M11 (appearance, languages), installer moved to M12. Reason: maintainer's choice.
 - 2026-11-28 · License: GPL-3.0-or-later, and the repository goes public. Reason: maintainer's choice; forks of the dock must stay open source. Version 3 rather than 2 because it can include Apache-2.0 code.

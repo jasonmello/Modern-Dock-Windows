@@ -19,11 +19,12 @@ There is no release to download.
 
 ## What it will do
 
-- **Dock**: pinned and running apps, groups, magnification under the cursor, launch on click, click again to minimize with a genie effect, window previews.
+- **Dock**: Apple-style glass with the macOS dock's motion: magnification under the cursor, launch and attention bounces, genie or scale minimize. Pinned and running apps with dots, groups, window previews, drag to reorder or remove, on the left, bottom or right edge.
+- **Files**: drop files onto apps, a Downloads stack and the Recycle Bin at the end of the dock, a shortcuts folder menu.
 - **Auto-hide**: always visible, hide until the pointer reaches the edge, or hide only when a window reaches under the dock. A fullscreen app always wins.
-- **Menu bar**: clock, network, volume, battery, microphone/camera in use, media, multiple displays.
+- **Menu bar**: app in front, clock, network, volume, battery, input language, microphone/camera in use, media, multiple displays.
 - **Extras**: jump lists, unread badges, tray flyout, an AI-usage island, weather, accessory battery, system monitor.
-- **Settings app** that applies changes to the running dock.
+- **Settings app** that applies changes to the running dock, with themes (Light, Dark, Frosted glass, Clear, Aurora), a wallpaper gallery and eight languages.
 
 The full plan, one milestone per pull request, is in [docs/roadmap.md](docs/roadmap.md).
 
@@ -105,11 +106,12 @@ Licensed under the [GNU General Public License v3.0 or later](LICENSE). You may 
 **Estado atual:** o projeto está no começo. Hoje existe só o núcleo independente de plataforma: a matemática da ampliação dos ícones, das animações, do efeito genie, da lista de apps, do esconder automático e do clique que atravessa a janela, com testes que rodam no CI em Windows. **Ainda não roda na área de trabalho do Windows** e não há versão para baixar. O próximo marco (M2) é assumir o lugar da barra de tarefas.
 
 **O que ele vai fazer:**
-- Dock com apps fixados e abertos, grupos, ampliação sob o cursor, abrir com um clique, minimizar com efeito genie e prévias das janelas.
+- Dock com vidro no estilo da Apple e as animações do dock do macOS: ampliação sob o cursor, ícone pulando ao abrir e ao pedir atenção, minimizar com genie ou escala. Apps fixados e abertos com pontinhos, grupos, prévias das janelas, arrastar para reordenar ou remover, na borda esquerda, de baixo ou direita.
+- Arquivos: soltar arquivos nos apps, pilha de Downloads e Lixeira no fim do dock, pasta de atalhos como menu.
 - Esconder automático: sempre visível, escondido até o mouse chegar à borda, ou escondido só quando uma janela encosta no dock. App em tela cheia sempre vence.
-- Barra de menu com relógio, rede, volume, bateria, microfone e câmera em uso, mídia e vários monitores.
+- Barra de menu com o app da frente, relógio, rede, volume, bateria, idioma do teclado, microfone e câmera em uso, mídia e vários monitores.
 - Listas de atalhos, contadores de não lidos, área de notificação, uma ilha com o uso de IA, clima, bateria de acessórios e monitor do sistema.
-- App de configurações que aplica as mudanças no dock aberto.
+- App de configurações que aplica as mudanças no dock aberto, com temas (Claro, Escuro, Vidro fosco, Transparente, Aurora), galeria de papéis de parede e oito idiomas.
 
 **Como funciona:** cada ícone cresce numa curva suave em volta do cursor, e os vizinhos se afastam para não se sobrepor (imagens acima). Todo movimento usa uma mola que chega ao destino sem passar dele. Na hora de mostrar e esconder, o movimento inteiro é entregue ao compositor do Windows, e o programa não gasta CPU enquanto o dock desliza. Ao minimizar, a imagem da janela é cortada em faixas que escorrem por um funil até o ícone. A janela do dock é maior do que o que ela desenha, e só a parte desenhada recebe o mouse: o resto deixa o clique passar para o app de trás. O dock nunca rouba o foco do app que você está usando.
 
@@ -128,11 +130,12 @@ Licensed under the [GNU General Public License v3.0 or later](LICENSE). You may 
 **Estado actual:** el proyecto está en sus inicios. Hoy solo existe el núcleo independiente de la plataforma: las matemáticas de la ampliación de los íconos, de las animaciones, del efecto genio, de la lista de apps, del ocultado automático y del clic que atraviesa la ventana, con pruebas que corren en el CI sobre Windows. **Todavía no funciona en el escritorio de Windows** y no hay versión para descargar. El próximo hito (M2) es tomar el lugar de la barra de tareas.
 
 **Qué va a hacer:**
-- Dock con apps ancladas y abiertas, grupos, ampliación bajo el cursor, abrir con un clic, minimizar con efecto genio y vistas previas de las ventanas.
+- Dock con vidrio al estilo de Apple y las animaciones del dock de macOS: ampliación bajo el cursor, ícono que salta al abrir y al pedir atención, minimizar con genio o escala. Apps ancladas y abiertas con puntos, grupos, vistas previas, arrastrar para reordenar o quitar, en el borde izquierdo, inferior o derecho.
+- Archivos: soltar archivos en las apps, pila de Descargas y Papelera al final del dock, carpeta de accesos directos como menú.
 - Ocultado automático: siempre visible, oculto hasta que el puntero llega al borde, u oculto solo cuando una ventana toca el dock. Una app en pantalla completa siempre gana.
-- Barra de menú con reloj, red, volumen, batería, micrófono y cámara en uso, multimedia y varios monitores.
+- Barra de menú con la app al frente, reloj, red, volumen, batería, idioma del teclado, micrófono y cámara en uso, multimedia y varios monitores.
 - Listas de accesos directos, contadores de no leídos, área de notificaciones, una isla con el uso de IA, clima, batería de accesorios y monitor del sistema.
-- App de configuración que aplica los cambios al dock abierto.
+- App de configuración que aplica los cambios al dock abierto, con temas (Claro, Oscuro, Vidrio esmerilado, Transparente, Aurora), galería de fondos de pantalla y ocho idiomas.
 
 **Cómo funciona:** cada ícono crece en una curva suave alrededor del cursor y los vecinos se apartan para no superponerse (imágenes de arriba). Todo movimiento usa un resorte que llega al destino sin pasarse. Al mostrar y ocultar, el movimiento completo se entrega al compositor de Windows y el programa no gasta CPU mientras el dock se desliza. Al minimizar, la imagen de la ventana se corta en franjas que bajan por un embudo hasta el ícono. La ventana del dock es más grande que lo que dibuja, y solo la parte dibujada recibe el puntero: el resto deja pasar el clic a la app de atrás. El dock nunca le quita el foco a la app que estás usando.
 
