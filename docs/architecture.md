@@ -9,10 +9,16 @@
   - `crates/dock-core/src/visibility.rs#should_hide`: when the dock and menu bar hide.
   - `crates/dock-core/src/hit.rs#active_area`: which part of the dock window takes the pointer; the rest clicks through. `crates/dock-core/src/hit.rs#pixel_cover` turns it into the window region; `crates/dock-core/src/hit.rs#leave_ends_hover` ignores false pointer-leave events from child windows.
   - `crates/dock-core/src/spring.rs#curve`: a spring's motion as cubic segments the compositor plays on its own thread.
-- `crates/shell` (M2+): Windows integration. Owns every `unsafe` call.
+- `crates/shell`: Windows integration; with `apps/dock`, the only code allowed `unsafe` (each block has a SAFETY comment).
+  - `crates/shell/src/taskbar.rs#take_over`: auto-hide on, then every taskbar window transparent and click-through. `crates/shell/src/taskbar.rs#give_back` reverses it and deletes the backup only after it is confirmed.
+  - `crates/shell/src/backup.rs#save_once`: the user's auto-hide setting, saved before any change; without it the taskbar is not touched.
+  - `crates/shell/src/appbar.rs#AppBar`: reserves the dock's strip so maximized windows stop beside it.
 - `crates/config` (M3+): `%APPDATA%\ModernDock\config.json`, atomic write, live reload by a registered window message.
 - `crates/net` (M8+): one HTTP client; URLs only in its `endpoints.rs`.
-- `apps/dock` (M2+): the executable. Helper modes of the same exe: `--guard <pid>`, `--usage-worker`, `--restore`.
+- `apps/dock`: the executable. Modes of the same exe: no arguments (the dock), `--guard <pid>`, `--restore`, and later `--usage-worker` (M8+).
+  - `apps/dock/src/dock.rs#run`: single instance, starts the guard, takes the taskbar over, reserves the strip, re-hides the taskbar if Explorer shows it again (`TaskbarCreated` and a 2 s check), gives it back on exit.
+  - `apps/dock/src/guard.rs#run`: waits on the dock process; gives the taskbar back when it exits, and after 4 missed health checks (5 s apart) while it hangs.
+  - `apps/dock/src/link.rs#WINDOW_CLASS`: how the guard and `--restore` find the running dock.
 
 ## Planned runtime shape (M2+, not built yet)
 - One UI thread (COM STA) with a dispatcher queue for Windows.UI.Composition.
@@ -23,7 +29,6 @@
 - Hover (M3+): `TrackMouseEvent(TME_LEAVE)` re-armed on each enter; a leave counts only through `leave_ends_hover`.
 - Show and hide slides (M4+): hand the compositor one `Spring::curve` instead of stepping each frame. Magnification still steps per frame, because its target follows the cursor.
 - Notch assistant (M12+): its own never-activating window at the top centre, using the same click-through and hover rules as the dock. While it is open, a `WH_KEYBOARD_LL` hook turns keys into text for the notch and swallows them; Win and Alt chords pass through. The hook is removed when the notch closes.
-- A separate guard process restores the taskbar if the dock exits, crashes or stops answering.
 
 ## Capabilities (undocumented Windows APIs)
 Jump lists, overlay badges from other apps, toast badges and the tray flyout rely on interfaces Windows does not document. Each lives behind a capability that:

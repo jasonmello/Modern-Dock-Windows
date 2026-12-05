@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/dock-core"]
+members = ["crates/dock-core", "crates/shell", "apps/dock"]
 
 [workspace.package]
 version = "0.1.0"
@@ -9,13 +9,20 @@ rust-version = "1.88"
 license = "GPL-3.0-or-later"
 publish = false
 
+[workspace.dependencies]
+dock-shell = { path = "crates/shell" }
+windows = "0.62"
+
+# `unsafe` is forbidden in dock-core (see its lib.rs). The shell crate and the
+# dock app need it for Win32 calls; every block carries a SAFETY comment.
 [workspace.lints.rust]
-unsafe_code = "forbid"
+unsafe_op_in_unsafe_fn = "deny"
 
 [workspace.lints.clippy]
 perf = { level = "deny", priority = -1 }
 unwrap_used = "warn"
 expect_used = "warn"
+undocumented_unsafe_blocks = "warn"
 
 [profile.release]
 lto = true
