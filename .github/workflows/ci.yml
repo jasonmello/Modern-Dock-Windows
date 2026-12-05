@@ -5,23 +5,30 @@ on:
   push:
     branches: [main]
 
+# A new push cancels the previous run of the same PR. Runs on main are never
+# cancelled, so every merge gets its own result.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
 
+# Actions are pinned to a commit SHA; Dependabot updates the SHA and the version comment.
 jobs:
   rust:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          # Pinned by SHA, the action can no longer read the toolchain from its ref.
+          toolchain: stable
           components: rustfmt, clippy
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # The maintainer's Mac has no Rust, so CI writes Cargo.lock: when it is
       # stale this step fails and the run uploads the correct one as an
       # artifact to commit.
@@ -31,7 +38,7 @@ jobs:
       - name: Write the expected Cargo.lock
         if: failure() && steps.lock.outcome == 'failure'
         run: cargo fetch
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure() && steps.lock.outcome == 'failure'
         with:
           name: Cargo.lock
@@ -49,10 +56,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - run: node scripts/check-docs.mjs
 
-  secrets:
+  secret-scan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -60,9 +69,9 @@ jobs:
       # gitleaks lists the pull request's commits through the API.
       pull-requests: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: gitleaks/gitleaks-action@v3
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
